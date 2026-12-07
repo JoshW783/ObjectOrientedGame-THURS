@@ -33,17 +33,22 @@ void update() {
   position.add(velocity);
   
   //Creates barriers so player cannot leave the screen from the left side
-  if (position.x < 20) {
-    position.x = 20;
+  if (posX < 20) {
+    posX = 20;
   }
   
    //Creates barriers so player cannot leave the screen from the right side
-   if (position.x > 20) {
-     position.x = - 20;
+   if (posX > 20) {
+     posX = - 20;
    }
 }
 
 //Players spaceship
 void display() {
+  fill(0, 150, 255);
+  
+  triangle(posX, posY - 25, posX - 20, posY + 20, posX + 20, posY + 20);
+}
+}
   
  
