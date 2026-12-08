@@ -9,14 +9,14 @@ void setup() {
   size(600,600);
   
   //Creates the player near the bottom of the screen
-  player = Player(300, 530);
+  player = new Player(300, 530);
   
   //Creates 12 Enemies in 3 rows
   for (int i = 0; i < enemies.length; i++) {
     
     //Enemies starting Pos 
-    float x = 
-    float y = 
+    float x = 100 + (i % 4) * 130;
+    float y = 80 + (i / 4) * 70;
     
     enemies[i] = new Enemy(x, y);
   }
@@ -26,7 +26,24 @@ void setup() {
     
   }
 }
+
+void draw() {
+  background(0);
   
+  if (gameState == 0) {
+  
+    player.update();
+    player.display();
+    
+    //Updates the enemies and displays them
+    for (int i = 0; i < enemies.length; i++) {
+      enemies[i].update();
+      enemies[i].display();
+    }
+  }
+  
+  //Checks to see if lasers are working and being displayed
+  for (int i = 0; i < lasers.length; i++) {
 
   
   
