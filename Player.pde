@@ -15,16 +15,18 @@ Player(float x, float y) {
 //Updates player's movement
 void update() {
   
-  if (keyPressed) {
+acceleration.x = 0;
    
     //Player moves left if left key is pressed
-    if (keyPressed == LEFT) {
- acceleration.x = -4;
+    if (keyPressed) {
+      if(keyCode == LEFT) {
+ acceleration.x = - 4;
     }
   
   //Player moves right if right key is pressed
-    if (keyPressed == RIGHT) {
-      acceleration.x - 4;
+
+      if(keyCode == RIGHT) {
+      acceleration.x = 4;
     }
   }
   
@@ -33,13 +35,13 @@ void update() {
   position.add(velocity);
   
   //Creates barriers so player cannot leave the screen from the left side
-  if (posX < 20) {
-    posX = 20;
+  if (position.x < 20) {
+    position.x = 20;
   }
   
    //Creates barriers so player cannot leave the screen from the right side
-   if (posX > 20) {
-     posX = - 20;
+   if (position.x > width - 20) {
+     position.x =  - 20;
    }
 }
 
@@ -47,8 +49,9 @@ void update() {
 void display() {
   fill(0, 150, 255);
   
-  triangle(posX, posY - 25, posX - 20, posY + 20, posX + 20, posY + 20);
+  triangle(position.x, position.y - 25, position.x - 20, position.y + 20, position.x + 20, position.y + 20);
 }
+
 }
   
  
