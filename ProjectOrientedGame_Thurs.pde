@@ -4,7 +4,7 @@ Laser[] lasers = new Laser[20];
 
 // Enemy shooting
 Laser[] enemyLasers = new Laser[4];
-int enemyShotTimer = 0;
+int EnemyLaser = 0;
 
 int gameState = 0;
 PImage ShipImage;
@@ -62,10 +62,7 @@ void draw() {
         // Checks if the laser hits an enemy
         for (int ii = 0; ii < enemies.length; ii++) {
           if (lasers[i].on == true && enemies[ii].alive == true) {
-            if (lasers[i].position.x > enemies[ii].position.x - 20 &&
-                lasers[i].position.x < enemies[ii].position.x + 20 &&
-                lasers[i].position.y > enemies[ii].position.y - 20 &&
-                lasers[i].position.y < enemies[ii].position.y + 20) {
+            if (lasers[i].position.x > enemies[ii].position.x - 20 && lasers[i].position.x < enemies[ii].position.x + 20 && lasers[i].position.y > enemies[ii].position.y - 20 && lasers[i].position.y < enemies[ii].position.y + 20) {
 
               enemies[ii].alive = false;
               lasers[i].on = false;
@@ -81,20 +78,17 @@ void draw() {
     }
 
     // ENEMY SHOOTING
-    enemyShotTimer++;
+  EnemyLaser++;
 
-    // Makes the first 4 enemies shoot every 90 frames
-    if (enemyShotTimer > 90) {
+    // Makes the first 4 enemies shoot every 1 second and a half
+    if (EnemyLaser > 90) {
       for (int i = 0; i < 4; i++) {
         if (enemies[i].alive == true && enemyLasers[i].on == false) {
-          enemyLasers[i].enemyShoot(
-            enemies[i].position.x,
-            enemies[i].position.y + 20
-          );
+          enemyLasers[i].enemyShoot(enemies[i].position.x, enemies[i].position.y + 20);
         }
       }
 
-      enemyShotTimer = 0;
+      EnemyLaser = 0;
     }
 
     // Updates and displays enemy lasers
@@ -104,10 +98,7 @@ void draw() {
         enemyLasers[i].display();
 
         // Checks if an enemy laser hits the player
-        if (enemyLasers[i].position.x > player.position.x - 35 &&
-            enemyLasers[i].position.x < player.position.x + 35 &&
-            enemyLasers[i].position.y > player.position.y - 35 &&
-            enemyLasers[i].position.y < player.position.y + 35) {
+        if (enemyLasers[i].position.x > player.position.x - 35 && enemyLasers[i].position.x < player.position.x + 35 && enemyLasers[i].position.y > player.position.y - 35 && enemyLasers[i].position.y < player.position.y + 35) {
           gameState = 2;
         }
 
@@ -163,7 +154,7 @@ void keyPressed() {
   // Restarts the game when R is pressed
   if (key == 'r') {
     gameState = 0;
-    enemyShotTimer = 0;
+ EnemyLaser = 0;
 
     // Resets the player's starting position
     player = new Player(300, 530, ShipImage);
