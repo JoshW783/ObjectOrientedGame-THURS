@@ -3,13 +3,18 @@ class Player {
  PVector position;
  PVector velocity;
  PVector acceleration;
+ PImage sprite;
  
  //Where the player will start
-Player(float x, float y) {
+Player(float x, float y, PImage playerImage) {
   position = new PVector(x, y);
   velocity = new PVector(0, 0);
   acceleration = new PVector(0, 0);
+  
+  //Ship Image
+sprite = playerImage;
 }
+
 
 
 //Updates player's movement
@@ -47,11 +52,9 @@ acceleration.x = 0;
 
 //Players spaceship
 void display() {
-  fill(0, 150, 255);
-  
-  triangle(position.x, position.y - 25, position.x - 20, position.y + 20, position.x + 20, position.y + 20);
-}
+  imageMode(CENTER);
+  image(sprite, position.x, position.y, 70, 70);
 
 }
-  
+}
  
