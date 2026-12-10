@@ -25,28 +25,31 @@ acceleration.x = 0;
     //Player moves left if left key is pressed
     if (keyPressed) {
       if(keyCode == LEFT) {
- acceleration.x = - 4;
+ acceleration.x = - 0.5;
     }
   
   //Player moves right if right key is pressed
 
       if(keyCode == RIGHT) {
-      acceleration.x = 4;
+      acceleration.x = 0.5;
     }
   }
   
   //Makes the player able to move 
-  velocity.x = acceleration.x;
+  velocity.add(acceleration);
+  velocity.x = velocity.x * 0.9;
   position.add(velocity);
   
   //Creates barriers so player cannot leave the screen from the left side
-  if (position.x < 20) {
-    position.x = 20;
+  if (position.x < 35) {
+    position.x = 35;
+    velocity.x = 0;
   }
   
    //Creates barriers so player cannot leave the screen from the right side
-   if (position.x > width - 20) {
-     position.x =  - 20;
+   if (position.x > width - 35) {
+     position.x = width - 35;
+     velocity.x = 0;
    }
 }
 
@@ -57,4 +60,5 @@ void display() {
 
 }
 }
+ 
  
