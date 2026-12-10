@@ -38,6 +38,7 @@ void draw() {
     
     //Updates the enemies and displays them
     for (int i = 0; i < enemies.length; i++) {
+      if(enemies[i].alive == true) {
       enemies[i].update();
       enemies[i].display();
     }
@@ -56,7 +57,7 @@ void draw() {
 if (lasers[i].on == true && enemies[ii].alive == true) {
   
   //Compares the lasers pos with the enemies pos
-  if (lasers[i].posX > enemies[ii].posX - 20 && lasers[i].posX < enemies[ii].posX + 20 && lasers[i].posY > enemies[ii].posY - 20 && lasers[i].posY < enemies[ii].posY + 20) {
+  if (lasers[i].position.x > enemies[ii].position.x - 20 && lasers[i].position.x < enemies[ii].position.x + 20 && lasers[i].position.y > enemies[ii].position.y - 20 && lasers[i].position.y < enemies[ii].position.y + 20) {
     
     //if the enemy is hit then the laser will disappear
     enemies[ii].alive = false;
@@ -66,8 +67,8 @@ if (lasers[i].on == true && enemies[ii].alive == true) {
       }
       
       //Makes the laser disappear when exiting the screen 
-      if (lasers[i].posY < 0) {
-        laser[i].on = false;
+      if (lasers[i].position.y < 0) {
+        lasers[i].on = false;
       }
     }
   }
@@ -86,9 +87,10 @@ if (lasers[i].on == true && enemies[ii].alive == true) {
   if(remaining == 0) {
     gameState = 1;
   }
+  
 
   
-} else {
+  } else {
   
   //Displays the win or lose screen 
   background(0);
@@ -96,12 +98,59 @@ if (lasers[i].on == true && enemies[ii].alive == true) {
   textSize(40);
   
   if (gameState == 1) {
-    text("YOU WIN, Press R to Restart", 200, 300);
+    text("YOU WIN, Press R to Restart", 100, 300);
   } else { 
-    text( "YOU LOSE, Press R to Restart", 170, 300);
+    text( "YOU LOSE, Press R to Restart", 100, 300);
   }
 }
 }
+
+void keyPressed() {
+  
+  //Shoots a laser if spacebar is pressed
+  if (key == ' ' && gameState == 0) {
+    
+    boolean fired = false;
+    
+    //Laser that is not being used
+    for (int i = 0; i < lasers.length; i++) {
+      if (lasers[i].on == false && fired == false) {
+        
+        //Places laser on top of player
+        lasers[i].shoot(player.position.x, player.position.y - 25);
+        fired = true;
+      }
+    }
+  }
+  
+  //Restart the game when r is pressed
+  if (key == 'r') {
+    
+    //Returns games to playing
+    gameState = 0;
+    
+    //Reset the player's starting position
+    player = new Player (300, 530);
+    
+    //Creates all the enemies back at starting position
+    for (int i = 0; i < enemies.length; i++) {
+    
+      
+      float x = 100 + (i % 4) * 130;
+      float y = 80 + ( i / 4) * 70;
+    
+      
+      enemies[i] = new Enemy(x, y);
+    }
+    
+    for (int i = 0; i < lasers.length; i ++) {
+      lasers[i].on = false;
+    }
+  }
+}
+      
+      
+      
 
   
   
