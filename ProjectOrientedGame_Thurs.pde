@@ -44,6 +44,25 @@ void draw() {
   
   //Checks to see if lasers are working and being displayed
   for (int i = 0; i < lasers.length; i++) {
+    
+    if (lasers[i].on == true) {
+      lasers[i].update();
+      lasers[i].display();
+      
+      //Checks if the laser hits the enemy
+      for (int ii = 0; ii < enemies.length; ii++) {
+        
+if (lasers[i].on == true && enemies[ii].alive == true) {
+  
+  //Compares the lasers pos with the enemies pos
+  if (lasers[i].posX > enemies[ii].posX - 20 && lasers[i].posX < enemies[ii].posX + 20 && lasers[i].posY > enemies[ii].posY - 20 && lasers[i].posY < enemies[ii].posY + 20) {
+    
+    //if the enemy is hit then the laser will disappear
+    enemies[ii].alive = false;
+    lasers[i].on = false;
+  }
+}
+      }
 
   
   
