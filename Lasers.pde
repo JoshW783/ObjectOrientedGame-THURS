@@ -20,12 +20,18 @@ class Laser {
   
   //Laser starting position
   void shoot(float x, float y) {
-    position.x= x;
+    position.x = x;
     position.y = y;
     
     //Laser is on
     on = true;
   }
+  
+  void enemyShoot(float x, float y) {
+  position = new PVector(x, y);
+  velocity = new PVector(0, 5);
+  on = true;
+}
   
   //Updates the lasers 
   void update() {
