@@ -3,6 +3,7 @@ Enemy[] enemies = new Enemy[12];
 Laser[] lasers = new Laser[20];
 
 
+
 int gameState = 0;
 
 void setup() {
@@ -63,6 +64,44 @@ if (lasers[i].on == true && enemies[ii].alive == true) {
   }
 }
       }
+      
+      //Makes the laser disappear when exiting the screen 
+      if (lasers[i].posY < 0) {
+        laser[i].on = false;
+      }
+    }
+  }
+  
+  //Sees how many enemies are alive
+  int remaining = 0;
+  
+  for(int i = 0; i < enemies.length; i++) {
+    if (enemies[i].alive == true) {
+      remaining = remaining + 1;
+    }
+  }
+
+  
+  //changes to the winning screen when theres no enemies
+  if(remaining == 0) {
+    gameState = 1;
+  }
+
+  
+} else {
+  
+  //Displays the win or lose screen 
+  background(0);
+  fill(255);
+  textSize(40);
+  
+  if (gameState == 1) {
+    text("YOU WIN, Press R to Restart", 200, 300);
+  } else { 
+    text( "YOU LOSE, Press R to Restart", 170, 300);
+  }
+}
+}
 
   
   
