@@ -3,7 +3,7 @@ class Laser {
   //Lasers movements
   PVector position;
   PVector velocity;
-  PVector acceleraion;
+  PVector acceleration;
   
   //Sees if the laser is being used
   boolean on;
@@ -20,8 +20,8 @@ class Laser {
   
   //Laser starting position
   void shoot(float x, float y) {
-    posX = x;
-    posY = y;
+    position.x= x;
+    position.y = y;
     
     //Laser is on
     on = true;
@@ -38,6 +38,6 @@ class Laser {
   //Creates the laser
   void display() {
     fill(0, 255, 0);
-    rect(posX -3, posY, 6, 13);
+    rect(position.x -3, position.y, 6, 13);
   }
 }
