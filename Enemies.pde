@@ -4,15 +4,19 @@ class Enemy {
   PVector position;
   PVector velocity;
   PVector acceleration;
+  PImage sprite;
   
   //Checks if the enemy is dead or still alive
   boolean alive;
   
   //Enemies starting position
-  Enemy(float x, float y) {
+  Enemy(float x, float y, PImage enemyImage) {
     position = new PVector(x, y);
     velocity = new PVector(2, 0);
     acceleration = new PVector(0, 0);
+    
+    //skull image
+    sprite = enemyImage;
     
     //Enemies will start alive
     alive = true;
@@ -45,12 +49,10 @@ class Enemy {
 
 //Creates the enemies on the screen
 void display() {
-  fill(200, 0, 150);
-  ellipse(position.x, position.y, 35, 50);
+  imageMode(CENTER);
+image(sprite, position.x, position.y, 55, 55);
 }
 }
-  
-  
   
   
   
