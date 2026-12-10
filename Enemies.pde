@@ -26,15 +26,19 @@ class Enemy {
     position.add(velocity);
     
     //Changes the enemies direction when reaching the right side of the screen
-    if (posX > width - 20) {
+    if (position.x > width - 20) {
     velocity.x = -2;
+    position.y = position.y + 20;
+    }
     
-    //Moves the enemies down one row
-    posY = posY + 20;
+    //Changes the enemies direction when reaching the left side of the screen
+    if (position.x < 20) {
+      velocity.x =  2;
+    position.y = position.y + 20;
   }
   
   //Changes the directions of the enemies when reaching left side of the screen
-  if (posY > 500) {
+  if (position.y > 500) {
     gameState = 2;
   }
 }
@@ -42,11 +46,9 @@ class Enemy {
 //Creates the enemies on the screen
 void display() {
   fill(200, 0, 150);
-  ellipse(posX, posY, 35, 50);
+  ellipse(position.x, position.y, 35, 50);
 }
 }
-  
-  
   
   
   
