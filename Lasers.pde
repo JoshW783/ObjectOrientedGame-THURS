@@ -21,8 +21,23 @@ class Laser {
   //Laser starting position
   void shoot(float x, float y) {
     posX = x;
-    posY = y
+    posY = y;
     
     //Laser is on
     on = true;
   }
+  
+  //Updates the lasers 
+  void update() {
+    
+    //Applies speed and moves the laser going upward
+    velocity.add(acceleration);
+    position.add(velocity);
+  }
+  
+  //Creates the laser
+  void display() {
+    fill(0, 255, 0);
+    rect(posX -3, posY, 6, 13);
+  }
+}
